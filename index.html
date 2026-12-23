@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BLINGONE · Product Detail Pages</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=IBM+Plex+Mono:wght@500&family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Serif+JP:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Serif+SC:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="pv.css">
+<style>
+:root{--pink:#FF4FA0;--line:#2a2a2a;--bg:#F2F1EF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#111;font-family:"Pretendard Variable",Pretendard,"Noto Sans JP","Noto Sans SC",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+.top{position:sticky;top:0;z-index:10;background:#0B0B0C;color:#fff;padding:14px 16px 12px}
+.top .in{max-width:900px;margin:0 auto}
+.eyebrow{font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;color:#9a9a9a;text-transform:uppercase}
+h1{margin:6px 0 2px;font:700 26px/1.1 Antonio,"Pretendard Variable",sans-serif;letter-spacing:.02em}
+h1 b{color:var(--pink)}
+.row{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.lab{flex:none;align-self:center;font:500 10px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;color:#8a8a8a;width:70px}
+.row button{flex:none;border:1px solid var(--line);background:transparent;color:#e6e6e6;border-radius:999px;padding:7px 13px;font:600 13px/1 "Pretendard Variable","Noto Sans JP","Noto Sans SC",sans-serif;cursor:pointer;white-space:nowrap}
+.row button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.stage{max-width:860px;margin:16px auto 60px;padding:0 16px}
+.frame{background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.08);overflow:hidden;position:relative}
+.frame .pv{position:relative;overflow:hidden}
+.load{padding:80px 0;text-align:center;color:#888;font-size:14px}
+.foot{text-align:center;font:500 11px/1.6 "IBM Plex Mono",monospace;color:#999;letter-spacing:.08em;padding:0 16px 40px}
+/* language fonts inside the page */
+.l-ja .pv-txt{font-family:"Pretendard Variable","Noto Sans JP",sans-serif!important}
+.l-ja .pv-txt[style*="Serif"]{font-family:"Noto Serif JP",serif!important}
+.l-zh .pv-txt{font-family:"Pretendard Variable","Noto Sans SC",sans-serif!important}
+.l-zh .pv-txt[style*="Serif"]{font-family:"Noto Serif SC",serif!important}
+.l-ja .pv-txt,.l-zh .pv-txt{word-break:normal;line-break:strict}
+.l-en .pv-txt{word-break:normal}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="eyebrow">BLINGONE · K-POP SKINCARE</div>
+  <h1>PRODUCT <b>DETAIL PAGES</b></h1>
+  <div class="row" id="lang"><span class="lab">LANGUAGE</span></div>
+  <div class="row" id="prod"><span class="lab">PRODUCT</span></div>
+</div></header>
+<main class="stage"><div class="frame" id="frame"><div class="load">Loading</div></div></main>
+<p class="foot">BLINGONE · MADE IN KOREA</p>
+<script>
+const LANGS=[['ko','한국어'],['en','English'],['ja','日本語'],['zh','中文']];
+const NAMES={ko:['클렌징 폼','젤 크림','PDRN 세럼','톤업 선크림','워터리 선크림','트래블 키트'],en:['Cleansing Foam','Gel Cream','PDRN Serum','Tone-Up Sun Cream','Watery Sun Cream','Travel Kit'],ja:['クレンジングフォーム','ジェルクリーム','PDRNセラム','トーンアップ日焼け止め','ウォータリー日焼け止め','トラベルキット'],zh:['洁面泡沫','啫喱面霜','PDRN精华','粉调防晒霜','水感防晒霜','旅行套装']};
+const KEYS=['soundcheck','backstage','spotlight','encore','shine','travelkit'];
+const q=new URLSearchParams(location.search);let l=q.get('l')||'en',p=q.get('p')||'soundcheck';
+const frame=document.getElementById('frame');
+function render(){const L=document.getElementById('lang'),P=document.getElementById('prod');L.querySelectorAll('button').forEach(b=>b.remove());P.querySelectorAll('button').forEach(b=>b.remove());
+ LANGS.forEach(([v,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',v===l);b.onclick=()=>{l=v;show()};L.appendChild(b)});
+ KEYS.forEach((v,i)=>{const b=document.createElement('button');b.textContent=NAMES[l][i];b.setAttribute('aria-pressed',v===p);b.onclick=()=>{p=v;show()};P.appendChild(b)})}
+function fit(){const pv=frame.querySelector('.pv'),pg=frame.querySelector('.pv-page');if(!pv||!pg)return;const s=frame.clientWidth/860;pg.style.transform=`scale(${s})`;pv.style.height=(pg.scrollHeight*s)+'px'}
+let seq=0;
+async function show(){render();document.documentElement.lang=l==='zh'?'zh-Hans':l;frame.className='frame l-'+l;const n=++seq;history.replaceState(null,'',`?l=${l}&p=${p}`);frame.innerHTML='<div class="load">Loading</div>';
+ const t=await fetch(`p/${l}_${p}.html`).then(r=>r.text());if(n!==seq)return;frame.innerHTML=t;fit();frame.querySelectorAll('img').forEach(i=>i.addEventListener('load',fit,{once:true}))}
+addEventListener('resize',fit);show();
+</script>
+</body>
+</html>
